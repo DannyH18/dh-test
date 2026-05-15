@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porsche 911 GT3 RS</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: white;
+        scroll-behavior: smooth;
+        background: black;
+    }
+
+    /* SECTION 1 — Intro */
+    .hero {
+        height: 100vh;
+        background: url('https://upload.wikimedia.org/wikipedia/en/5/5c/Porsche_logo.png') 
+                    center/200px no-repeat,
+                    black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        letter-spacing: 2px;
+        text-shadow: 0 0 20px black;
+    }
+
+    /* SECTION 2 — GT3RS Info */
+    .content {
+        min-height: 100vh;
+        padding: 80px 10%;
+        background: url('https://files.porsche.com/filestore/image/multimedia/none/992-gt3-rs-modelimage-sideshot/normal/2e3b2a49-4a3b-11ed-80f5-005056bbdc38;sK;twebp/porsche-normal.webp')
+                    center/cover no-repeat;
+        
+        opacity: 0;                /* Start invisible */
+        transition: opacity 1.5s;  /* Smooth fade-in */
+    }
+
+    .content.visible {
+        opacity: 1;                /* Fade in when scrolled into view */
+    }
+
+    .content-box {
+        background: rgba(0, 0, 0, 0.65);
+        padding: 30px;
+        border-radius: 10px;
+        max-width: 900px;
+        margin: auto;
+        opacity: 0;                /* Text also fades in */
+        transform: translateY(30px);
+        transition: opacity 1.5s, transform 1.5s;
+    }
+
+    .content-box.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    h2 {
+        color: #d40000;
+        margin-bottom: 10px;
+    }
+
+    .specs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .spec-box {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 -->
+<div class="hero">
+    <h1>Porsche 911 GT3 RS</h1>
+</div>
+
+<!-- SECTION 2 -->
+<div class="content" id="fadeSection">
+    <div class="content-box" id="fadeText">
+        <h2>Overview</h2>
+        <p>
+            The Porsche 911 GT3 RS represents the peak of track‑focused engineering in the 911 lineup. 
+            With extreme aerodynamics, a naturally aspirated flat‑six engine, and motorsport‑derived 
+            suspension, it delivers one of the most intense driving experiences available in a road‑legal car.
+        </p>
+
+        <h2>Performance Specs</h2>
+        <div class="specs">
+            <div class="spec-box"><h3>Engine</h3><p>4.0L Naturally Aspirated Flat‑6</p></div>
+            <div class="spec-box"><h3>Power</h3><p>525 hp</p></div>
+            <div class="spec-box"><h3>0–100 km/h</h3><p>3.2 seconds</p></div>
+            <div class="spec-box"><h3>Top Speed</h3><p>296 km/h</p></div>
+            <div class="spec-box"><h3>Transmission</h3><p>7‑speed PDK</p></div>
+            <div class="spec-box"><h3>Weight</h3><p>≈ 1450 kg</p></div>
+        </div>
+
+        <h2>Aerodynamics</h2>
+        <p>
+            The GT3 RS pushes aerodynamic engineering to new extremes. Its massive swan‑neck rear wing, 
+            active aero elements, and motorsport‑inspired bodywork generate enormous downforce — more than 
+            double that of the previous generation.
+        </p>
+
+        <h2>Track‑Focused Engineering</h2>
+        <p>
+            From its lightweight magnesium wheels to its race‑car‑style suspension setup, the GT3 RS is 
+            engineered for precision. Porsche’s motorsport heritage is evident in every detail.
+        </p>
+    </div>
+</div>
+
+<script>
+    // Fade-in trigger when scrolling
+    const fadeSection = document.getElementById("fadeSection");
+    const fadeText = document.getElementById("fadeText");
+
+    window.addEventListener("scroll", () => {
+        const sectionTop = fadeSection.getBoundingClientRect().top;
+        const triggerPoint = window.innerHeight * 0.75;
+
+        if (sectionTop < triggerPoint) {
+            fadeSection.classList.add("visible");
+            fadeText.classList.add("visible");
+        }
+    });
+</script>
+
+</body>
+</html>
